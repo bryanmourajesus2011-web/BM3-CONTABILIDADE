@@ -1,313 +1,173 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>BM3 Contabilidade</title>
-
+<title>BM3 CONTABILIDADE</title>
 <style>
 :root {
-  --bg:#06101f;
-  --panel:#0b1b30;
+  --bg:#071426;
+  --card:#10243b;
   --blue:#168cff;
-  --blue2:#42b5ff;
-  --text:#f3f8ff;
-  --muted:#9bb0c9;
-  --line:#1e3b5d;
-  --green:#25c58a;
-  --red:#ff6577;
+  --cyan:#65caff;
+  --text:#f4f8ff;
+  --muted:#9bb0c8;
+  --line:#244565;
 }
-
-*{box-sizing:border-box}
-
-body{
+* {box-sizing:border-box}
+body {
   margin:0;
-  background:radial-gradient(ellipse at top,#102b4b 0,#06101f 55%);
+  background:radial-gradient(ellipse at top,#173b63,#071426 65%);
   color:var(--text);
-  font-family:Segoe UI,Arial,sans-serif;
-  min-height:100vh;
+  font-family:Arial,sans-serif;
 }
-
-.wrap{max-width:1180px;margin:auto;padding:28px 18px 50px}
-
-.top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  margin-bottom:25px;
+.container {max-width:1050px;width:94%;margin:28px auto}
+header {display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo {
+  background:linear-gradient(135deg,#65caff,#0865d5);
+  padding:17px;border-radius:14px;font-weight:900;font-size:21px;
 }
-
-.brand{display:flex;align-items:center;gap:13px}
-
-.logo{
-  width:52px;height:52px;border-radius:15px;
-  background:linear-gradient(145deg,#37b5ff,#0865d5);
-  display:grid;place-items:center;
-  font-weight:900;font-size:20px;
-  box-shadow:0 8px 28px #0878df55;
+h1 {margin:0;font-size:27px}
+.subtitle {color:var(--muted);font-size:12px;margin-top:5px}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}
+.stat,.panel {
+  background:linear-gradient(145deg,#10243b,#0b1a2c);
+  border:1px solid var(--line);border-radius:15px;padding:18px;
+  box-shadow:0 12px 32px #0003;
 }
-
-h1{font-size:clamp(23px,4vw,32px);margin:0}
-.sub{color:var(--muted);font-size:13px;margin-top:5px}
-
-.top-tag{
-  border:1px solid #28649b;color:#8ed0ff;
-  border-radius:999px;padding:8px 13px;
-  font-size:12px;font-weight:700;
+.stat small {display:block;color:var(--muted);margin-bottom:10px}
+.stat b {font-size:23px}
+.blue {color:var(--cyan)}
+h2 {font-size:16px;margin:0 0 17px}
+.grid {display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.field label {
+  display:block;color:var(--muted);font-size:11px;
+  margin-bottom:8px;font-weight:bold;
 }
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;margin-bottom:18px;
+input,select {
+  width:100%;height:43px;padding:0 11px;
+  background:#08182b;color:white;border:1px solid #315273;
+  border-radius:9px;outline:none;
 }
-
-.stat,.panel{
-  background:linear-gradient(145deg,#0d2038,#09182a);
-  border:1px solid var(--line);
-  border-radius:17px;
-  box-shadow:0 12px 30px #0002;
+input:focus,select:focus {border-color:var(--cyan)}
+.money {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.preview {
+  margin-top:16px;padding:15px;background:#08182b;
+  border:1px solid var(--line);border-radius:12px;
 }
-
-.stat{padding:17px}
-.stat small{color:var(--muted);display:block;margin-bottom:9px}
-.stat strong{font-size:23px}
-.blue{color:var(--blue2)}
-
-.layout{
-  display:grid;
-  grid-template-columns:minmax(300px,390px) 1fr;
-  gap:17px;align-items:start;
+.preview-title {color:var(--cyan);font-size:11px;font-weight:bold;margin-bottom:12px}
+.calc {display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.calc div,.mini {background:#122b46;border-radius:9px;padding:10px}
+.calc small,.mini small {display:block;color:var(--muted);font-size:10px;margin-bottom:7px}
+.profit {
+  border-top:1px solid var(--line);margin-top:13px;padding-top:13px;
+  display:flex;justify-content:space-between;align-items:center;
 }
-
-.panel{padding:20px}
-.panel h2{font-size:17px;margin:0 0 17px}
-
-label{
-  display:block;font-size:12px;color:#b9cce1;
-  margin:0 0 7px;font-weight:650;
+.profit b:last-child {font-size:20px;color:var(--cyan)}
+.actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+button {
+  border:0;border-radius:9px;padding:11px 14px;
+  font-size:11px;font-weight:bold;cursor:pointer;
 }
-
-input,select{
-  width:100%;padding:12px 13px;
-  border-radius:10px;border:1px solid #244463;
-  background:#071629;color:var(--text);
-  outline:none;font-size:14px;
+.primary {background:linear-gradient(100deg,#0874df,#24aaff);color:white}
+.secondary {background:#183653;color:#d7edff;border:1px solid #315b80}
+.danger {background:#442532;color:#ffb2bd}
+.history-head {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:12px;
 }
-
-input:focus,select:focus{
-  border-color:var(--blue2);
-  box-shadow:0 0 0 3px #168cff20;
+.history-head h2 {margin:0}
+.search {max-width:260px}
+.item {
+  background:#091a2c;border:1px solid var(--line);
+  border-radius:12px;padding:14px;margin-top:10px;
 }
-
-.field{margin-bottom:13px}
-
-.two{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:11px;
+.item-top {display:flex;justify-content:space-between;gap:10px}
+.group {font-weight:bold}
+.meta {color:var(--muted);font-size:11px;line-height:1.7;margin-top:6px}
+.status {font-size:10px;font-weight:bold;padding:6px 9px;border-radius:20px}
+.paid {background:#124236;color:#79e9c5}
+.pending {background:#482331;color:#ffadba}
+.values {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
+.mini b {font-size:12px}
+.item-actions {display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.item-actions button {padding:8px 10px}
+.empty {
+  text-align:center;color:var(--muted);padding:25px;
+  border:1px dashed var(--line);border-radius:10px;
 }
-
-button{
-  border:0;border-radius:10px;
-  padding:12px 15px;font-weight:750;
-  cursor:pointer;font-size:13px;
+footer {text-align:center;color:#7189a4;font-size:10px;margin:20px}
+@media(max-width:700px) {
+  .grid {grid-template-columns:1fr 1fr}
+  .calc,.values {grid-template-columns:1fr 1fr}
+  .stats {grid-template-columns:1fr 1fr}
+  .stats .stat:last-child {grid-column:1/-1}
 }
-
-button:hover{filter:brightness(1.12)}
-
-.primary{
-  background:linear-gradient(100deg,#0875e5,#26a9ff);
-  color:white;width:100%;
-  box-shadow:0 7px 20px #0875e533;
-}
-
-.secondary{
-  background:#143454;color:#b9e2ff;
-  border:1px solid #28577e;
-}
-
-.danger{
-  background:#3b1c2a;color:#ff9aaa;
-  border:1px solid #713246;
-}
-
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-
-.hint{
-  color:var(--muted);font-size:11px;
-  line-height:1.5;margin:12px 0 0;
-}
-
-.summary{
-  background:#071629;
-  border:1px solid #1b4267;
-  border-radius:12px;padding:13px;
-  margin:7px 0 14px;
-}
-
-.sumrow{
-  display:flex;justify-content:space-between;
-  gap:10px;padding:7px 0;
-  font-size:13px;color:#c7d8ea;
-}
-
-.sumrow strong{color:white;text-align:right}
-
-.sumrow.total{
-  border-top:1px solid #23415f;
-  margin-top:6px;padding-top:12px;
-  font-weight:800;
-}
-
-.toolbar{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin-bottom:13px;
-}
-
-.toolbar h2{margin:0}
-.toolbar input{max-width:220px}
-
-.record{
-  border:1px solid #1d3c5c;
-  background:#09192b;
-  border-radius:13px;
-  padding:14px;margin-top:10px;
-}
-
-.record-head{
-  display:flex;justify-content:space-between;
-  gap:12px;align-items:flex-start;
-}
-
-.record-title{font-weight:800}
-.meta{color:var(--muted);font-size:11px;margin-top:5px}
-
-.pill{
-  font-size:10px;font-weight:800;
-  padding:6px 9px;border-radius:999px;
-  white-space:nowrap;
-}
-
-.paid{background:#103d35;color:#65e4b9}
-.pending{background:#47202c;color:#ff9cac}
-
-.record-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:8px;margin:13px 0;
-}
-
-.metric{
-  background:#0e2540;
-  border-radius:9px;padding:9px;
-}
-
-.metric small{
-  display:block;color:var(--muted);
-  font-size:10px;margin-bottom:5px;
-}
-
-.metric b{font-size:13px}
-
-.empty{
-  text-align:center;color:var(--muted);
-  padding:35px 10px;
-  border:1px dashed #294765;
-  border-radius:12px;font-size:13px;
-}
-
-.record .actions{justify-content:flex-end}
-.record button{padding:8px 10px;font-size:11px}
-
-.foot{
-  text-align:center;color:#718ba8;
-  font-size:11px;margin-top:22px;
-}
-
-@media(max-width:850px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .layout{grid-template-columns:1fr}
-}
-
-@media(max-width:480px){
-  .wrap{padding:18px 12px 35px}
-  .top-tag{display:none}
-  .panel{padding:15px}
-  .record-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:450px) {
+  .history-head {align-items:stretch;flex-direction:column}
+  .search {max-width:none}
+  .stat b {font-size:18px}
 }
 </style>
 </head>
-
 <body>
-<div class="wrap">
+<main class="container">
 
-<header class="top">
-  <div class="brand">
-    <div class="logo">BM3</div>
-    <div>
-      <h1>CONTABILIDADE</h1>
-      <div class="sub">Controle financeiro • Grupos • Ligadores</div>
-    </div>
+<header>
+  <div class="logo">BM3</div>
+  <div>
+    <h1>CONTABILIDADE</h1>
+    <div class="subtitle">Controle financeiro dos grupos e ligadores</div>
   </div>
-  <div class="top-tag">PAINEL FINANCEIRO</div>
 </header>
 
 <section class="stats">
   <div class="stat">
-    <small>Total recebido</small>
-    <strong id="sRecebido">R$ 0,00</strong>
+    <small>TOTAL RECEBIDO</small>
+    <b id="totalR">R$ 0,00</b>
   </div>
   <div class="stat">
-    <small>Total sacado</small>
-    <strong id="sSacado">R$ 0,00</strong>
+    <small>TOTAL SACADO</small>
+    <b id="totalS">R$ 0,00</b>
   </div>
   <div class="stat">
-    <small>Lucro real BM3</small>
-    <strong class="blue" id="sLucro">R$ 0,00</strong>
-  </div>
-  <div class="stat">
-    <small>Registros</small>
-    <strong id="sRegistros">0</strong>
+    <small>LUCRO REAL BM3</small>
+    <b class="blue" id="totalL">R$ 0,00</b>
   </div>
 </section>
-
-<main class="layout">
 
 <section class="panel">
   <h2 id="formTitle">＋ Novo lançamento</h2>
 
-  <form id="entryForm">
-
-    <div class="field">
-      <label for="grupo">SELECIONE O GRUPO</label>
-      <select id="grupo" required>
-        <option value="">Escolha um grupo...</option>
-        <option>𝐓𝐑𝐎𝐏𝐀 𝐃𝐀 𝐘𝐀𝐒 💸🤖💳</option>
-        <option>L❤️L laras links e boletos</option>
-        <option>REAL PROMAX</option>
-        <option>TROPA DO BORGES ORIGINAL🥷🥇</option>
-        <option>TROPA DA 013 🙉🙊💰</option>
-        <option>SUPER NINTENDO 🤖🎮💰</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label for="ligador">LIGADOR</label>
-      <input id="ligador" list="ligadoresList"
-        placeholder="Nome do ligador" required>
-      <datalist id="ligadoresList"></datalist>
-    </div>
-
-    <div class="two">
+  <form id="form">
+    <div class="grid">
       <div class="field">
-        <label for="data">DATA</label>
+        <label>GRUPO</label>
+        <select id="grupo" required>
+          <option value="">Selecione o grupo</option>
+          <option>𝐓𝐑𝐎𝐏𝐀 𝐃𝐀 𝐘𝐀𝐒 💸🤖💳</option>
+          <option>L❤️L laras links e boletos</option>
+          <option>REAL PROMAX</option>
+          <option>TROPA DO BORGES ORIGINAL🥷🥇</option>
+          <option>TROPA DA 013 🙉🙊💰</option>
+          <option>SUPER NINTENDO 🤖🎮💰</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>LIGADOR</label>
+        <input id="ligador" list="ligadores" placeholder="Nome do ligador" required>
+        <datalist id="ligadores"></datalist>
+      </div>
+
+      <div class="field">
+        <label>DATA</label>
         <input id="data" type="date" required>
       </div>
 
       <div class="field">
-        <label for="status">PAGAMENTO</label>
+        <label>STATUS</label>
         <select id="status">
           <option value="PENDENTE">PENDENTE</option>
           <option value="PAGO">PAGO</option>
@@ -315,174 +175,91 @@ button:hover{filter:brightness(1.12)}
       </div>
     </div>
 
-    <div class="two">
+    <div class="money">
       <div class="field">
-        <label for="recebido">VALOR RECEBIDO (R$)</label>
-        <input id="recebido" type="number"
-          min="0" step="0.01" placeholder="0,00" required>
+        <label>VALOR RECEBIDO (R$)</label>
+        <input id="recebido" type="number" min="0" step="0.01" required>
       </div>
-
       <div class="field">
-        <label for="sacado">VALOR SACADO (R$)</label>
-        <input id="sacado" type="number"
-          min="0" step="0.01" placeholder="0,00" required>
+        <label>VALOR SACADO (R$)</label>
+        <input id="sacado" type="number" min="0" step="0.01" required>
       </div>
     </div>
 
-    <div class="summary">
-      <div style="font-size:11px;color:#79c7ff;font-weight:800;letter-spacing:.8px;margin-bottom:8px">
-        PRÉVIA DO FECHAMENTO
+    <div class="preview">
+      <div class="preview-title">FECHAMENTO AUTOMÁTICO</div>
+      <div class="calc">
+        <div><small>LIGADOR • 75%</small><b id="pLig">R$ 0,00</b></div>
+        <div><small>GRUPO • 5%</small><b id="pGrupo">R$ 0,00</b></div>
+        <div><small>BM3 • 20% REF.</small><b id="pBm">R$ 0,00</b></div>
+        <div><small>VALOR SACADO</small><b id="pSaque">R$ 0,00</b></div>
       </div>
-
-      <div class="sumrow">
-        <span>👤 Parte do ligador (75%)</span>
-        <strong id="prevLigador">R$ 0,00</strong>
-      </div>
-
-      <div class="sumrow">
-        <span>👥 Parte do grupo (5%)</span>
-        <strong id="prevGrupo">R$ 0,00</strong>
-      </div>
-
-      <div class="sumrow">
-        <span>💎 BM3 (20% do recebido)</span>
-        <strong id="prevBm3">R$ 0,00</strong>
-      </div>
-
-      <div class="sumrow">
-        <span>💰 Recebido / Sacado</span>
-        <strong id="prevTotais">R$ 0,00 / R$ 0,00</strong>
-      </div>
-
-      <div class="sumrow total">
-        <span>📈 Lucro real BM3</span>
-        <strong class="blue" id="prevLucro">R$ 0,00</strong>
+      <div class="profit">
+        <b>LUCRO REAL BM3</b>
+        <b id="pLucro">R$ 0,00</b>
       </div>
     </div>
 
-    <button class="primary" type="submit" id="saveBtn">
-      SALVAR LANÇAMENTO
-    </button>
-
-    <div class="hint">
-      O lucro real é calculado usando o valor sacado,
-      descontando a parte do ligador (75%) e do grupo (5%).
-      O BM3 nominal de 20% é exibido como referência.
+    <div class="actions">
+      <button class="primary" type="submit" id="save">SALVAR CONTABILIDADE</button>
+      <button class="secondary" type="button" id="clear">LIMPAR</button>
+      <button class="secondary" type="button" id="cancel" hidden>CANCELAR EDIÇÃO</button>
     </div>
-
-    <div class="actions" style="margin-top:12px">
-      <button type="button" class="secondary"
-        id="cancelEdit" style="display:none">
-        Cancelar edição
-      </button>
-      <button type="button" class="secondary" id="clearForm">
-        Limpar campos
-      </button>
-    </div>
-
   </form>
 </section>
 
 <section class="panel">
-  <div class="toolbar">
-    <h2>Histórico financeiro</h2>
-    <input id="search" placeholder="Buscar grupo ou ligador...">
+  <div class="history-head">
+    <h2>Histórico de contabilidade</h2>
+    <input class="search" id="search" placeholder="Buscar grupo ou ligador">
   </div>
-
-  <div class="actions" style="margin-bottom:12px">
-    <button class="secondary" id="copyAll">
-      Copiar relatório geral
-    </button>
-    <button class="secondary" id="exportCsv">
-      Exportar CSV
-    </button>
-  </div>
-
-  <div id="records">
-    <div class="empty">Nenhum lançamento cadastrado ainda.</div>
+  <div id="list">
+    <div class="empty">Nenhum lançamento cadastrado.</div>
   </div>
 </section>
 
+<footer>BM3 CONTABILIDADE • Dados salvos neste navegador</footer>
 </main>
 
-<div class="foot">
-  BM3 CONTABILIDADE • Dados armazenados neste navegador.
-</div>
-
-</div>
-
 <script>
-(() => {
-
-const KEY='bm3_contabilidade_v1';
-
-let records=JSON.parse(localStorage.getItem(KEY)||'[]');
-let editingId=null;
-
+(()=>{
 const $=id=>document.getElementById(id);
+const KEY='bm3_contabilidade_v2';
+let rows=[];
+try { rows=JSON.parse(localStorage.getItem(KEY)||'[]'); }
+catch(e) { rows=[]; }
+let editing=null;
 
 const money=n=>(Number(n)||0).toLocaleString('pt-BR',{
-  style:'currency',
-  currency:'BRL'
+  style:'currency',currency:'BRL'
 });
-
 const val=id=>Number($(id).value)||0;
-
-const today=new Date();
-
-$('data').value=new Date(
-  today.getTime()-today.getTimezoneOffset()*60000
-).toISOString().slice(0,10);
-
+const today=()=>{
+  const d=new Date();
+  return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
 const calc=r=>({
-  ligador:r.recebido*.75,
-  grupo:r.recebido*.05,
-  bm3:r.recebido*.20,
-  lucro:r.sacado-r.recebido*.80
+  lig:r.recebido*.75,
+  grp:r.recebido*.05,
+  bm:r.recebido*.20,
+  profit:r.sacado-r.recebido*.80
 });
-
-const safe=s=>String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+const dateBR=s=>s.split('-').reverse().join('/');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 
-function persist(){
-  localStorage.setItem(KEY,JSON.stringify(records));
-  render();
-}
-
 function preview(){
-
-  const r=val('recebido');
-  const s=val('sacado');
-
-  $('prevLigador').textContent=money(r*.75);
-  $('prevGrupo').textContent=money(r*.05);
-  $('prevBm3').textContent=money(r*.20);
-
-  $('prevTotais').textContent=
-    money(r)+' / '+money(s);
-
-  $('prevLucro').textContent=money(s-r*.80);
-}
-
-['recebido','sacado'].forEach(id=>{
-  $(id).addEventListener('input',preview);
-});
-
-function dateBR(d){
-  if(!d)return '';
-  const p=d.split('-');
-  return `${p[2]}/${p[1]}/${p[0]}`;
+  const r=val('recebido'),s=val('sacado');
+  $('pLig').textContent=money(r*.75);
+  $('pGrupo').textContent=money(r*.05);
+  $('pBm').textContent=money(r*.20);
+  $('pSaque').textContent=money(s);
+  $('pLucro').textContent=money(s-r*.80);
 }
 
 function report(r){
-
   const c=calc(r);
-
   return `📋 *CONTABILIDADE BM3*
 ━━━━━━━━━━━━━━━━━━
 🔰 *GRUPO:* ${r.grupo}
@@ -491,310 +268,142 @@ ${r.status==='PAGO'?'🟢':'🔴'} *STATUS: ${r.status}*
 👤 *LIGADOR:* ${r.ligador}
 ━━━━━━━━━━━━━━━━━━
 💰 *RESUMO DOS VALORES*
-• Valor recebido: ${money(r.recebido)}
-• Valor sacado: ${money(r.sacado)}
+• Recebido: ${money(r.recebido)}
+• Sacado: ${money(r.sacado)}
 ━━━━━━━━━━━━━━━━━━
-📊 *DIVISÃO DO VALOR RECEBIDO*
-👤 Ligador (75%): ${money(c.ligador)}
-👥 Grupo (5%): ${money(c.grupo)}
-💎 BM3 (20%): ${money(c.bm3)}
+📊 *FECHAMENTO*
+👤 Ligador (75%): ${money(c.lig)}
+👥 Grupo (5%): ${money(c.grp)}
+💎 BM3 (20% ref.): ${money(c.bm)}
 ━━━━━━━━━━━━━━━━━━
-💵 *LUCRO REAL BM3:* ${money(c.lucro)}
+💵 *LUCRO REAL BM3: ${money(c.profit)}*
 ━━━━━━━━━━━━━━━━━━
-💳 *PAGAMENTO: ${r.status}*`;
+*PAGAMENTO: ${r.status}*`;
+}
 
+function persist(){
+  localStorage.setItem(KEY,JSON.stringify(rows));
+  render();
 }
 
 function render(){
+  $('totalR').textContent=money(rows.reduce((a,r)=>a+r.recebido,0));
+  $('totalS').textContent=money(rows.reduce((a,r)=>a+r.sacado,0));
+  $('totalL').textContent=money(rows.reduce((a,r)=>a+calc(r).profit,0));
 
-  const totalReceived=records.reduce(
-    (a,r)=>a+r.recebido,0
-  );
-
-  const totalWithdrawn=records.reduce(
-    (a,r)=>a+r.sacado,0
-  );
-
-  const profit=records.reduce(
-    (a,r)=>a+calc(r).lucro,0
-  );
-
-  $('sRecebido').textContent=money(totalReceived);
-  $('sSacado').textContent=money(totalWithdrawn);
-  $('sLucro').textContent=money(profit);
-  $('sRegistros').textContent=records.length;
-
-  const ligs=[
-    ...new Set(records.map(r=>r.ligador).filter(Boolean))
-  ];
-
-  $('ligadoresList').innerHTML=ligs.map(
-    x=>`<option value="${safe(x)}">`
-  ).join('');
+  $('ligadores').innerHTML=[...new Set(rows.map(r=>r.ligador))]
+    .filter(Boolean).map(x=>`<option value="${esc(x)}">`).join('');
 
   const q=$('search').value.toLowerCase();
-
-  const filtered=[...records]
+  const filtered=[...rows]
     .sort((a,b)=>b.data.localeCompare(a.data))
-    .filter(r=>(r.grupo+' '+r.ligador+' '+r.status)
-      .toLowerCase().includes(q));
+    .filter(r=>(r.grupo+' '+r.ligador).toLowerCase().includes(q));
 
-  $('records').innerHTML=filtered.length
-    ?filtered.map(r=>{
-
-      const c=calc(r);
-
-      return `
-      <article class="record">
-
-        <div class="record-head">
-          <div>
-            <div class="record-title">
-              ${safe(r.grupo)}
-              <span style="color:#6faedb">/</span>
-              ${safe(r.ligador)}
-            </div>
-
-            <div class="meta">
-              ${dateBR(r.data)}
-              • Recebido ${money(r.recebido)}
-              • Sacado ${money(r.sacado)}
-            </div>
-          </div>
-
-          <span class="pill ${r.status==='PAGO'?'paid':'pending'}">
-            ${r.status}
-          </span>
+  $('list').innerHTML=filtered.length?filtered.map(r=>{
+    const c=calc(r);
+    return `<article class="item">
+      <div class="item-top">
+        <div>
+          <div class="group">${esc(r.grupo)}</div>
+          <div class="meta">👤 ${esc(r.ligador)} • 📅 ${dateBR(r.data)}
+          <br>Recebido: ${money(r.recebido)} • Sacado: ${money(r.sacado)}</div>
         </div>
-
-        <div class="record-grid">
-
-          <div class="metric">
-            <small>LIGADOR 75%</small>
-            <b>${money(c.ligador)}</b>
-          </div>
-
-          <div class="metric">
-            <small>GRUPO 5%</small>
-            <b>${money(c.grupo)}</b>
-          </div>
-
-          <div class="metric">
-            <small>BM3 20%</small>
-            <b>${money(c.bm3)}</b>
-          </div>
-
-          <div class="metric">
-            <small>LUCRO REAL BM3</small>
-            <b class="blue">${money(c.lucro)}</b>
-          </div>
-
-        </div>
-
-        <div class="actions">
-          <button class="secondary" data-copy="${r.id}">
-            Copiar WhatsApp
-          </button>
-
-          <button class="secondary" data-edit="${r.id}">
-            Editar
-          </button>
-
-          <button class="secondary" data-toggle="${r.id}">
-            Marcar ${r.status==='PAGO'?'pendente':'pago'}
-          </button>
-
-          <button class="danger" data-delete="${r.id}">
-            Excluir
-          </button>
-        </div>
-
-      </article>`;
-
-    }).join('')
-
-    :'<div class="empty">Nenhum lançamento encontrado.</div>';
-
+        <span class="status ${r.status==='PAGO'?'paid':'pending'}">${r.status}</span>
+      </div>
+      <div class="values">
+        <div class="mini"><small>LIGADOR 75%</small><b>${money(c.lig)}</b></div>
+        <div class="mini"><small>GRUPO 5%</small><b>${money(c.grp)}</b></div>
+        <div class="mini"><small>BM3 20% REF.</small><b>${money(c.bm)}</b></div>
+        <div class="mini"><small>LUCRO REAL BM3</small><b class="blue">${money(c.profit)}</b></div>
+      </div>
+      <div class="item-actions">
+        <button class="secondary" data-copy="${r.id}">COPIAR RELATÓRIO</button>
+        <button class="secondary" data-edit="${r.id}">EDITAR</button>
+        <button class="secondary" data-toggle="${r.id}">MARCAR ${r.status==='PAGO'?'PENDENTE':'PAGO'}</button>
+        <button class="danger" data-del="${r.id}">EXCLUIR</button>
+      </div>
+    </article>`;
+  }).join(''):'<div class="empty">Nenhum lançamento encontrado.</div>';
 }
 
 function reset(){
-
-  editingId=null;
-  $('entryForm').reset();
-
-  $('data').value=new Date(
-    Date.now()-new Date().getTimezoneOffset()*60000
-  ).toISOString().slice(0,10);
-
+  $('form').reset();
+  $('data').value=today();
+  editing=null;
   $('formTitle').textContent='＋ Novo lançamento';
-  $('saveBtn').textContent='SALVAR LANÇAMENTO';
-  $('cancelEdit').style.display='none';
-
+  $('save').textContent='SALVAR CONTABILIDADE';
+  $('cancel').hidden=true;
   preview();
 }
 
-$('entryForm').addEventListener('submit',e=>{
-
+$('form').addEventListener('submit',e=>{
   e.preventDefault();
-
   const r={
-    id:editingId||String(Date.now()),
-    grupo:$('grupo').value.trim(),
+    id:editing||String(Date.now()),
+    grupo:$('grupo').value,
     ligador:$('ligador').value.trim(),
     data:$('data').value,
     status:$('status').value,
     recebido:val('recebido'),
     sacado:val('sacado')
   };
-
-  if(!r.grupo||!r.ligador||!r.data||
-     r.recebido<0||r.sacado<0)return;
-
-  if(editingId){
-    records=records.map(x=>x.id===editingId?r:x);
-  }else{
-    records.push(r);
-  }
-
+  if(!r.grupo||!r.ligador||!r.data)return;
+  if(editing) rows=rows.map(x=>x.id===editing?r:x);
+  else rows.push(r);
   persist();
   reset();
-
 });
 
-$('records').addEventListener('click',async e=>{
-
+$('list').addEventListener('click',async e=>{
   const b=e.target.closest('button');
   if(!b)return;
-
-  const id=
-    b.dataset.copy||
-    b.dataset.edit||
-    b.dataset.toggle||
-    b.dataset.delete;
-
-  const r=records.find(x=>x.id===id);
+  const id=b.dataset.copy||b.dataset.edit||b.dataset.toggle||b.dataset.del;
+  const r=rows.find(x=>x.id===id);
   if(!r)return;
 
   if(b.dataset.copy){
-
-    try{
+    try {
       await navigator.clipboard.writeText(report(r));
-      b.textContent='Copiado!';
-      setTimeout(()=>{
-        b.textContent='Copiar WhatsApp';
-      },1200);
-    }catch{
+      b.textContent='COPIADO!';
+    } catch(e) {
       prompt('Copie o relatório:',report(r));
     }
-
   }
 
   if(b.dataset.edit){
-
-    editingId=id;
-
-    $('grupo').value=r.grupo;
-    $('ligador').value=r.ligador;
-    $('data').value=r.data;
-    $('status').value=r.status;
-    $('recebido').value=r.recebido;
-    $('sacado').value=r.sacado;
-
-    $('formTitle').textContent='✎ Editar lançamento';
-    $('saveBtn').textContent='SALVAR ALTERAÇÕES';
-    $('cancelEdit').style.display='inline-block';
-
+    editing=id;
+    for(const k of ['grupo','ligador','data','status','recebido','sacado'])
+      $(k).value=r[k];
+    $('formTitle').textContent='Editar lançamento';
+    $('save').textContent='SALVAR ALTERAÇÕES';
+    $('cancel').hidden=false;
     preview();
-
     window.scrollTo({top:0,behavior:'smooth'});
-
   }
 
   if(b.dataset.toggle){
-
     r.status=r.status==='PAGO'?'PENDENTE':'PAGO';
     persist();
-
   }
 
-  if(b.dataset.delete&&confirm('Deseja excluir este lançamento?')){
-
-    records=records.filter(x=>x.id!==id);
+  if(b.dataset.del&&confirm('Deseja excluir este lançamento?')){
+    rows=rows.filter(x=>x.id!==id);
     persist();
-
-    if(editingId===id)reset();
-
+    if(editing===id)reset();
   }
-
 });
 
-$('cancelEdit').onclick=reset;
-$('clearForm').onclick=reset;
-
+['recebido','sacado'].forEach(id=>
+  $(id).addEventListener('input',preview)
+);
 $('search').addEventListener('input',render);
+$('clear').onclick=reset;
+$('cancel').onclick=reset;
 
-$('copyAll').onclick=async()=>{
-
-  const txt=[...records]
-    .sort((a,b)=>b.data.localeCompare(a.data))
-    .map(report)
-    .join('\n\n━━━━━━━━━━━━━━\n\n')
-    ||'Nenhum lançamento cadastrado.';
-
-  try{
-    await navigator.clipboard.writeText(txt);
-    $('copyAll').textContent='Relatório copiado!';
-
-    setTimeout(()=>{
-      $('copyAll').textContent='Copiar relatório geral';
-    },1400);
-
-  }catch{
-    prompt('Copie o relatório:',txt);
-  }
-
-};
-
-$('exportCsv').onclick=()=>{
-
-  const rows=[
-    ['Data','Grupo','Ligador','Status','Recebido','Sacado',
-     'Ligador 75%','Grupo 5%','BM3 20%','Lucro real BM3'],
-
-    ...records.map(r=>{
-      const c=calc(r);
-
-      return [
-        r.data,r.grupo,r.ligador,r.status,
-        r.recebido,r.sacado,
-        c.ligador,c.grupo,c.bm3,c.lucro
-      ];
-    })
-  ];
-
-  const csv=rows.map(row=>
-    row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"')
-      .join(';')
-  ).join('\n');
-
-  const blob=new Blob(['\ufeff'+csv],{
-    type:'text/csv;charset=utf-8;'
-  });
-
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='bm3-contabilidade.csv';
-  a.click();
-
-  URL.revokeObjectURL(a.href);
-
-};
-
+$('data').value=today();
 preview();
 render();
-
 })();
 </script>
-
 </body>
 </html>
