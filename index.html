@@ -8,172 +8,161 @@
 
 <style>
 :root{
-  --bg:#050b16;
-  --panel:#0a1424;
-  --blue:#087cff;
-  --blue2:#39b5ff;
-  --text:#f4f8ff;
-  --muted:#91a8c4;
-  --line:#183858;
+--bg:#050b16;--panel:#0a1424;--blue:#087cff;
+--blue2:#39b5ff;--text:#f4f8ff;--muted:#91a8c4;
+--line:#183858;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% -15%,#07366b 0,transparent 42%),
-    radial-gradient(circle at 8% 55%,#06264b55 0,transparent 30%),
-    linear-gradient(145deg,#02050b,#071426 58%,#02050b);
-  color:var(--text);
-  font-family:Inter,Segoe UI,Arial,sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
+margin:0;
+background:radial-gradient(ellipse at 50% -15%,#07366b 0,transparent 42%),
+linear-gradient(145deg,#02050b,#071426 58%,#02050b);
+color:var(--text);
+font-family:Inter,Segoe UI,Arial,sans-serif;
+min-height:100vh;overflow-x:hidden;
 }
 body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.11;
-  background-image:
-    linear-gradient(#168cff12 1px,transparent 1px),
-    linear-gradient(90deg,#168cff12 1px,transparent 1px);
-  background-size:42px 42px;
+content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;
+background-image:linear-gradient(#168cff12 1px,transparent 1px),
+linear-gradient(90deg,#168cff12 1px,transparent 1px);
+background-size:42px 42px;
 }
 .wrap{max-width:1220px;margin:auto;padding:30px 20px 50px;position:relative;z-index:1}
 .top{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  margin-bottom:27px;padding:17px 20px;
-  border:1px solid #174d7c;border-radius:20px;
-  background:linear-gradient(110deg,#0b1c31ee,#071426ee);
-  box-shadow:0 14px 45px #0006,inset 0 1px #ffffff0b;
-  position:relative;overflow:hidden;
+display:flex;align-items:center;justify-content:space-between;gap:16px;
+margin-bottom:27px;padding:17px 20px;
+border:1px solid #174d7c;border-radius:20px;
+background:linear-gradient(110deg,#0b1c31ee,#071426ee);
+box-shadow:0 14px 45px #0006,inset 0 1px #ffffff0b;
+position:relative;overflow:hidden;
 }
 .top:after{
-  content:"";position:absolute;left:0;top:0;width:4px;height:100%;
-  background:linear-gradient(#43c4ff,#086cff);
-  box-shadow:0 0 18px #168cff;
+content:"";position:absolute;left:0;top:0;width:4px;height:100%;
+background:linear-gradient(#43c4ff,#086cff);
+box-shadow:0 0 18px #168cff;
 }
 .brand{display:flex;align-items:center;gap:15px}
 .logo{
-  width:58px;height:58px;border-radius:17px;
-  background:linear-gradient(145deg,#55caff,#0871ed 58%,#0645a8);
-  display:grid;place-items:center;font-weight:1000;font-size:20px;
-  letter-spacing:-1px;color:white;
-  box-shadow:0 0 0 5px #168cff18,0 8px 30px #0878df66,inset 0 1px #ffffff70;
+width:58px;height:58px;border-radius:17px;
+background:linear-gradient(145deg,#55caff,#0871ed 58%,#0645a8);
+display:grid;place-items:center;font-weight:1000;font-size:20px;
+letter-spacing:-1px;
+box-shadow:0 0 0 5px #168cff18,0 8px 30px #0878df66,inset 0 1px #ffffff70;
+color:white;
 }
 h1{font-size:clamp(23px,4vw,32px);margin:0;letter-spacing:1.5px;font-weight:900}
 .sub{color:var(--muted);font-size:13px;margin-top:5px}
 .top-tag{
-  border:1px solid #2879b9;color:#a8ddff;border-radius:999px;
-  padding:9px 15px;font-size:11px;font-weight:850;letter-spacing:1px;
-  background:#0b2b4b88;
+border:1px solid #2879b9;color:#a8ddff;border-radius:999px;
+padding:9px 15px;font-size:11px;font-weight:850;letter-spacing:1px;
+background:#0b2b4b88;
 }
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:19px}
 .stat,.panel{
-  background:linear-gradient(145deg,#0d2038f2,#071323f5);
-  border:1px solid var(--line);border-radius:18px;
-  box-shadow:0 13px 32px #0004,inset 0 1px #ffffff09;
-  position:relative;overflow:hidden;
+background:linear-gradient(145deg,#0d2038f2,#071323f5);
+border:1px solid var(--line);border-radius:18px;
+box-shadow:0 13px 32px #0004,inset 0 1px #ffffff09;
+position:relative;overflow:hidden;
 }
 .stat{padding:18px 19px;transition:.22s}
 .stat:before{
-  content:"";position:absolute;left:0;top:0;width:100%;height:2px;
-  background:linear-gradient(90deg,transparent,#168cff,#65d2ff,transparent);
+content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+background:linear-gradient(90deg,transparent,#168cff,#65d2ff,transparent);
 }
 .stat:hover{transform:translateY(-3px);border-color:#287fc0}
 .stat small{
-  color:var(--muted);display:block;margin-bottom:10px;font-size:11px;
-  text-transform:uppercase;letter-spacing:1px;font-weight:750;
+color:var(--muted);display:block;margin-bottom:10px;font-size:11px;
+text-transform:uppercase;letter-spacing:1px;font-weight:750;
 }
 .stat strong{font-size:clamp(19px,2vw,25px);font-weight:900}
 .blue{color:var(--blue2);text-shadow:0 0 15px #168cff40}
 .layout{
-  display:grid;grid-template-columns:minmax(300px,390px) 1fr;
-  gap:18px;align-items:start;
+display:grid;grid-template-columns:minmax(300px,390px) 1fr;
+gap:18px;align-items:start;
 }
 .panel{padding:21px}
 .panel h2{font-size:17px;margin:0 0 18px}
 .panel h2:before{
-  content:"";display:inline-block;width:7px;height:7px;border-radius:2px;
-  background:var(--blue2);box-shadow:0 0 10px var(--blue2);
-  margin:0 10px 1px 0;
+content:"";display:inline-block;width:7px;height:7px;
+border-radius:2px;background:var(--blue2);
+box-shadow:0 0 10px var(--blue2);margin:0 10px 1px 0;
 }
 label{
-  display:block;font-size:11px;color:#b7cce3;margin:0 0 8px;
-  font-weight:800;letter-spacing:.8px;
+display:block;font-size:11px;color:#b7cce3;margin:0 0 8px;
+font-weight:800;letter-spacing:.8px;
 }
 input,select{
-  width:100%;padding:13px 14px;border-radius:11px;
-  border:1px solid #234565;
-  background:linear-gradient(145deg,#061426,#091a2e);
-  color:var(--text);outline:none;font-size:14px;
-  transition:.2s;box-shadow:inset 0 2px 8px #0003;
+width:100%;padding:13px 14px;border-radius:11px;
+border:1px solid #234565;
+background:linear-gradient(145deg,#061426,#091a2e);
+color:var(--text);outline:none;font-size:14px;
+transition:.2s;box-shadow:inset 0 2px 8px #0003;
 }
 input::placeholder{color:#637d9a}
 input:focus,select:focus{
-  border-color:var(--blue2);
-  box-shadow:0 0 0 3px #168cff20,0 0 17px #168cff20;
-  background:#081a30;
+border-color:var(--blue2);
+box-shadow:0 0 0 3px #168cff20,0 0 17px #168cff20;
 }
 .field{margin-bottom:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 button{
-  border:1px solid transparent;border-radius:11px;padding:12px 16px;
-  font-weight:850;cursor:pointer;font-size:12px;letter-spacing:.35px;
-  transition:transform .18s,filter .18s,box-shadow .18s;
-  position:relative;overflow:hidden;
+border:1px solid transparent;border-radius:11px;padding:12px 16px;
+font-weight:850;cursor:pointer;font-size:12px;letter-spacing:.35px;
+transition:transform .18s,filter .18s,box-shadow .18s;
+position:relative;overflow:hidden;
 }
 button:hover{filter:brightness(1.14);transform:translateY(-2px)}
 button:active{transform:translateY(0) scale(.98)}
-button:focus-visible{outline:2px solid #70ceff;outline-offset:3px}
 .primary{
-  background:linear-gradient(110deg,#075bd0,#087ff4 48%,#28b5ff);
-  color:white;width:100%;padding:15px 18px;font-size:13px;
-  letter-spacing:1px;border:1px solid #56baff88;
-  box-shadow:0 8px 24px #0875e544,inset 0 1px #ffffff55;
+background:linear-gradient(110deg,#075bd0,#087ff4 48%,#28b5ff);
+color:white;width:100%;padding:15px 18px;font-size:13px;
+letter-spacing:1px;border:1px solid #56baff88;
+box-shadow:0 8px 24px #0875e544,inset 0 1px #ffffff55;
 }
-.primary:hover{box-shadow:0 10px 30px #087cff70,0 0 18px #26a9ff35}
+.primary:before{
+content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;
+background:linear-gradient(100deg,transparent,#ffffff35,transparent);
+transform:skewX(-20deg);transition:left .55s;
+}
+.primary:hover:before{left:150%}
 .secondary{
-  background:linear-gradient(145deg,#12395d,#0b2744);
-  color:#c5e7ff;border:1px solid #28618f;
-  box-shadow:inset 0 1px #ffffff12,0 4px 12px #0002;
+background:linear-gradient(145deg,#12395d,#0b2744);
+color:#c5e7ff;border:1px solid #28618f;
 }
-.secondary:hover{border-color:#4bbcff;box-shadow:0 0 16px #168cff30;color:white}
 .danger{
-  background:linear-gradient(145deg,#3a1c2b,#251322);
-  color:#ffb2bf;border:1px solid #713246;
+background:linear-gradient(145deg,#3a1c2b,#251322);
+color:#ffb2bf;border:1px solid #713246;
 }
-.danger:hover{border-color:#ff7187}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .hint{color:var(--muted);font-size:11px;line-height:1.6;margin:13px 0 0}
 .summary{
-  background:linear-gradient(145deg,#07172a,#0a2038);
-  border:1px solid #1d4b75;border-radius:14px;
-  padding:14px;margin:8px 0 15px;
+background:linear-gradient(145deg,#07172a,#0a2038);
+border:1px solid #1d4b75;border-radius:14px;
+padding:14px;margin:8px 0 15px;
 }
 .sumrow{
-  display:flex;justify-content:space-between;gap:10px;
-  padding:6px 0;font-size:12px;color:#c7d8ea;
+display:flex;justify-content:space-between;gap:10px;
+padding:6px 0;font-size:12px;color:#c7d8ea;
 }
 .sumrow strong{color:white;white-space:nowrap}
 .sumrow.total{border-top:1px solid #23415f;margin-top:7px;padding-top:11px;font-weight:850}
 .toolbar{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;margin-bottom:14px;
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;margin-bottom:14px;
 }
 .toolbar h2{margin:0}
 .toolbar input{max-width:245px}
 .record{
-  border:1px solid #1d4265;
-  background:linear-gradient(145deg,#0a1c30,#071526);
-  border-radius:15px;padding:15px;margin-top:11px;
-  box-shadow:0 7px 20px #0002;transition:.2s;
-  position:relative;overflow:hidden;
+border:1px solid #1d4265;
+background:linear-gradient(145deg,#0a1c30,#071526);
+border-radius:15px;padding:15px;margin-top:11px;
+box-shadow:0 7px 20px #0002;transition:.2s;
+position:relative;overflow:hidden;
 }
 .record:before{
-  content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;
-  background:linear-gradient(#1b8dff,#54caff);
-  border-radius:5px;box-shadow:0 0 10px #168cff80;
+content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;
+background:linear-gradient(#1b8dff,#54caff);
+border-radius:5px;box-shadow:0 0 10px #168cff80;
 }
 .record:hover{border-color:#2b75ac;transform:translateY(-1px)}
 .record-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -184,84 +173,100 @@ button:focus-visible{outline:2px solid #70ceff;outline-offset:3px}
 .pending{background:#47202c;color:#ff9cac;border:1px solid #7d3548}
 .record-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
 .metric{
-  background:linear-gradient(145deg,#102a47,#0b2037);
-  border:1px solid #1a3b5c;border-radius:10px;padding:10px;
+background:linear-gradient(145deg,#102a47,#0b2037);
+border:1px solid #1a3b5c;border-radius:10px;padding:10px;
 }
 .metric small{display:block;color:var(--muted);font-size:9px;margin-bottom:6px;letter-spacing:.6px;font-weight:800}
 .metric b{font-size:12px}
 
-/* CORES AZUIS DIFERENTES PARA CADA GRUPO */
+/* GRUPOS E CORES */
 .group-section{
-  --gc:#42c5ff;--gb:#0872ed;--gt:#0b2037;--gp:#071426;
-  border:1px solid color-mix(in srgb,var(--gc) 48%,#183858);
-  border-radius:16px;padding:14px;margin:13px 0;
-  background:linear-gradient(145deg,var(--gt),var(--gp));
-  box-shadow:inset 0 1px #ffffff0a,0 8px 22px #0003;
-  overflow:hidden;position:relative;
+--gc:#42c5ff;--gb:#0872ed;--gt:#0b2037;--gp:#071426;
+border:1px solid color-mix(in srgb,var(--gc) 48%,#183858);
+border-radius:16px;padding:14px;margin:13px 0;
+background:linear-gradient(145deg,var(--gt),var(--gp));
+box-shadow:inset 0 1px #ffffff0a,0 8px 22px #0003;
+overflow:hidden;position:relative;
 }
 .group-section:before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-  background:linear-gradient(var(--gc),var(--gb));
-  box-shadow:0 0 13px color-mix(in srgb,var(--gc) 60%,transparent);
+content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+background:linear-gradient(var(--gc),var(--gb));
+box-shadow:0 0 13px color-mix(in srgb,var(--gc) 60%,transparent);
 }
-.group-color-0{--gc:#55c7ff;--gb:#0872ed;--gt:#102d49;--gp:#08182b}
-.group-color-1{--gc:#8abfff;--gb:#397fe0;--gt:#102844;--gp:#081727}
-.group-color-2{--gc:#35aaff;--gb:#1765c4;--gt:#0e2945;--gp:#071629}
-.group-color-3{--gc:#75d5ff;--gb:#258bc9;--gt:#123047;--gp:#091b2b}
-.group-color-4{--gc:#4b9eff;--gb:#245fc2;--gt:#102746;--gp:#081629}
-.group-color-5{--gc:#a2d8ff;--gb:#438fcf;--gt:#153149;--gp:#091b2b}
+.group-yas{--gc:#ff79c6;--gb:#e73599;--gt:#35172c;--gp:#1d101b}
+.group-borges{--gc:#55aaff;--gb:#176bd1;--gt:#102b49;--gp:#08182b}
+.group-ll{--gc:#ffad55;--gb:#ed791d;--gt:#382416;--gp:#1d140d}
+.group-real{--gc:#ffd84d;--gb:#d6a600;--gt:#393014;--gp:#1d190b}
+.group-013{--gc:#bd91ff;--gb:#8051d8;--gt:#2b1c43;--gp:#171126}
+.group-nintendo{--gc:#4de0d0;--gb:#149d9a;--gt:#103632;--gp:#091e1d}
+
 .group-heading{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:4px 3px 12px;
-  border-bottom:1px solid color-mix(in srgb,var(--gc) 30%,transparent);
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;padding:4px 3px 12px;
+border-bottom:1px solid color-mix(in srgb,var(--gc) 30%,transparent);
 }
-.group-name{font-weight:950;font-size:14px;color:var(--gc)}
+.group-name{font-weight:950;font-size:14px;letter-spacing:.25px;color:var(--gc)}
 .group-count{
-  font-size:10px;color:var(--gc);
-  border:1px solid color-mix(in srgb,var(--gc) 48%,transparent);
-  background:color-mix(in srgb,var(--gc) 13%,transparent);
-  border-radius:999px;padding:6px 9px;white-space:nowrap;
+font-size:10px;color:var(--gc);
+border:1px solid color-mix(in srgb,var(--gc) 48%,transparent);
+background:color-mix(in srgb,var(--gc) 13%,transparent);
+border-radius:999px;padding:6px 9px;white-space:nowrap;
 }
 .group-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0 14px}
 .group-total{
-  background:color-mix(in srgb,var(--gc) 9%,#071426);
-  border:1px solid color-mix(in srgb,var(--gc) 27%,transparent);
-  border-radius:9px;padding:9px;
+background:color-mix(in srgb,var(--gc) 9%,#071426);
+border:1px solid color-mix(in srgb,var(--gc) 27%,transparent);
+border-radius:9px;padding:9px;
 }
 .group-total small{display:block;color:var(--gc);font-size:9px;font-weight:800;letter-spacing:.5px;margin-bottom:5px}
 .group-total b{font-size:12px;color:#eaf6ff}
-.group-section .record:before{
-  background:linear-gradient(var(--gc),var(--gb));
-  box-shadow:0 0 10px color-mix(in srgb,var(--gc) 55%,transparent);
-}
-.group-section .record:hover{border-color:color-mix(in srgb,var(--gc) 45%,#2b75ac)}
+
+/* DATAS CLICÁVEIS E SETAS */
 .day-section{
-  margin:10px 0 4px;padding:0;
-  border:1px solid color-mix(in srgb,var(--gc) 38%,#183858);
-  border-radius:11px;
-  background:linear-gradient(145deg,#0b1d31,#071526);
-  overflow:hidden;
+margin:10px 0 4px;padding:0;
+border:1px solid color-mix(in srgb,var(--gc) 38%,#183858);
+border-radius:11px;
+background:linear-gradient(145deg,#0b1d31,#071526);
+overflow:hidden;
 }
 .day-heading{
-  display:flex;justify-content:flex-start;align-items:center;
-  gap:10px;flex-wrap:wrap;margin:0;padding:13px 12px;
-  cursor:pointer;list-style:none;
+display:flex;justify-content:flex-start;align-items:center;
+gap:10px;flex-wrap:wrap;margin:0;padding:13px 12px;
+cursor:pointer;list-style:none;position:relative;padding-right:34px;
 }
 .day-heading::-webkit-details-marker{display:none}
 .day-heading:before{
-  content:"";width:8px;height:8px;border-radius:50%;
-  background:var(--gc);flex:none;box-shadow:0 0 9px var(--gc);
+content:"";width:8px;height:8px;border-radius:50%;
+background:var(--gc);flex:none;box-shadow:0 0 9px var(--gc);
 }
-.day-label{color:var(--gc);font-size:12px;font-weight:900}
+.day-label{color:var(--gc);font-size:12px;font-weight:900;letter-spacing:.5px}
 .day-info{color:#a9c2dc;font-size:10px;flex:1}
-.day-open{color:var(--gc);font-weight:900;font-size:17px;transition:transform .2s}
-.day-section[open] .day-open{transform:rotate(45deg)}
+.day-open{
+position:absolute;right:12px;top:50%;
+transform:translateY(-50%);
+font-size:19px;line-height:1;color:var(--gc);
+transition:transform .22s ease;
+}
+.day-open:before{content:'⌄'}
+.day-section[open] .day-open{transform:translateY(-50%) rotate(180deg)}
 .day-content{padding:0 10px 10px;border-top:1px solid #183858}
+.day-section[open] .day-content{
+animation:bm3DayIn .32s ease both;transform-origin:top;
+}
+@keyframes bm3DayIn{
+from{opacity:0;transform:translateY(-8px);clip-path:inset(0 0 100% 0)}
+to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}
+}
 .day-content .record{margin-top:10px}
+.group-section .record:before{
+background:linear-gradient(var(--gc),var(--gb));
+box-shadow:0 0 10px color-mix(in srgb,var(--gc) 55%,transparent);
+}
+.group-section .record:hover{border-color:color-mix(in srgb,var(--gc) 45%,#2b75ac)}
 .empty{
-  text-align:center;color:var(--muted);padding:38px 10px;
-  border:1px dashed #294765;border-radius:13px;
-  font-size:13px;background:#07162966;
+text-align:center;color:var(--muted);padding:38px 10px;
+border:1px dashed #294765;border-radius:13px;font-size:13px;
+background:#07162966;
 }
 .record .actions{justify-content:flex-end}
 .record button{padding:9px 11px;font-size:10px}
@@ -269,74 +274,87 @@ button:focus-visible{outline:2px solid #70ceff;outline-offset:3px}
 
 /* ABERTURA ANIMADA */
 #bm3Intro{
-  position:fixed;inset:0;z-index:99999;
-  display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 42%,#0b3260 0,#050d1b 48%,#02050b 100%);
-  transition:opacity .65s ease,visibility .65s ease;
+position:fixed;inset:0;z-index:99999;
+display:grid;place-items:center;
+background:radial-gradient(circle at 50% 42%,#0b3260 0,#050d1b 48%,#02050b 100%);
+transition:opacity .65s ease,visibility .65s ease;
 }
-#bm3Intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.intro-inner{text-align:center;animation:introRise .8s ease both}
+#bm3Intro.leaving{opacity:0;visibility:hidden}
+.intro-inner{text-align:center;animation:bm3Enter .85s cubic-bezier(.2,.8,.2,1) both}
+#bm3Intro.leaving .intro-inner{animation:bm3Exit .55s ease-in both}
 .intro-logo{
-  width:112px;height:112px;margin:0 auto 20px;border-radius:30px;
-  display:grid;place-items:center;font-size:35px;font-weight:1000;
-  letter-spacing:-2px;color:white;
-  background:linear-gradient(145deg,#55caff,#0871ed 58%,#063d91);
-  border:1px solid #83d9ff;
-  box-shadow:0 0 0 8px #168cff16,0 0 45px #087cff88,inset 0 2px 2px #ffffff66;
-  animation:logoPulse 1.5s ease-in-out infinite alternate;
+width:112px;height:112px;margin:0 auto 20px;border-radius:30px;
+display:grid;place-items:center;font-size:35px;font-weight:1000;
+letter-spacing:-2px;color:white;
+background:linear-gradient(145deg,#55caff,#0871ed 58%,#063d91);
+border:1px solid #83d9ff;
+box-shadow:0 0 0 8px #168cff16,0 0 45px #087cff88,inset 0 2px 2px #ffffff66;
+animation:logoPulse 1.5s ease-in-out infinite alternate;
 }
 .intro-title{
-  font-size:clamp(25px,5vw,37px);font-weight:950;
-  letter-spacing:4px;color:#fff;text-shadow:0 0 22px #168cff88;
+font-size:clamp(25px,5vw,37px);font-weight:950;
+letter-spacing:4px;color:#fff;text-shadow:0 0 22px #168cff88;
 }
 .intro-sub{margin-top:9px;color:#91cfff;font-size:11px;font-weight:800;letter-spacing:3px}
-.intro-line{
-  height:3px;width:170px;margin:25px auto 0;
-  border-radius:9px;background:#17395c;overflow:hidden;
-}
+.intro-line{height:3px;width:170px;margin:25px auto 0;border-radius:9px;background:#17395c;overflow:hidden}
 .intro-line:after{
-  content:"";display:block;width:45%;height:100%;border-radius:9px;
-  background:linear-gradient(90deg,#0872ed,#62d4ff);
-  box-shadow:0 0 14px #39b5ff;
-  animation:loadingLine 1.35s ease-in-out infinite;
+content:"";display:block;width:45%;height:100%;border-radius:9px;
+background:linear-gradient(90deg,#0872ed,#62d4ff);
+box-shadow:0 0 14px #39b5ff;animation:loadingLine 1.35s ease-in-out infinite;
 }
-@keyframes introRise{
-  from{opacity:0;transform:translateY(18px) scale(.96)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+@keyframes bm3Enter{
+0%{opacity:0;transform:translateY(38px) scale(.88);filter:blur(8px)}
+70%{opacity:1;transform:translateY(-4px) scale(1.02);filter:blur(0)}
+100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes bm3Exit{
+0%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+100%{opacity:0;transform:translateY(-35px) scale(.92);filter:blur(7px)}
 }
 @keyframes logoPulse{
-  from{transform:scale(.97);box-shadow:0 0 0 6px #168cff12,0 0 25px #087cff55}
-  to{transform:scale(1.04);box-shadow:0 0 0 10px #168cff20,0 0 55px #087cffaa}
+from{transform:scale(.97);box-shadow:0 0 0 6px #168cff12,0 0 25px #087cff55}
+to{transform:scale(1.04);box-shadow:0 0 0 10px #168cff20,0 0 55px #087cffaa}
 }
 @keyframes loadingLine{
-  from{transform:translateX(-110%)}
-  to{transform:translateX(240%)}
+from{transform:translateX(-110%)}
+to{transform:translateX(240%)}
 }
+.wrap{
+animation:bm3PanelIn .85s cubic-bezier(.2,.75,.25,1) both;
+animation-delay:.18s;
+}
+@keyframes bm3PanelIn{
+from{opacity:0;transform:translateY(18px);filter:blur(3px)}
+to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.day-heading:focus-visible{outline:2px solid var(--gc);outline-offset:-3px;border-radius:9px}
 @media(prefers-reduced-motion:reduce){
-  #bm3Intro,.intro-inner,.intro-logo,.intro-line:after{animation:none!important;transition:none!important}
+#bm3Intro,.intro-inner,.intro-logo,.intro-line:after,.wrap,.day-section[open] .day-content{
+animation:none!important;transition:none!important;
+}
 }
 @media(max-width:850px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .layout{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr)}
+.layout{grid-template-columns:1fr}
 }
 @media(max-width:560px){
-  .wrap{padding:16px 11px 32px}
-  .top{padding:14px 13px}
-  .logo{width:49px;height:49px;border-radius:14px}
-  .top-tag{display:none}
-  .panel{padding:15px}
-  .toolbar{align-items:stretch;flex-direction:column}
-  .toolbar input{max-width:none}
-  .record-grid{grid-template-columns:repeat(2,1fr)}
-  .record-head{gap:8px}
-  .record .actions button{flex:1}
-  .two{grid-template-columns:1fr 1fr}
+.wrap{padding:16px 11px 32px}
+.top{padding:14px 13px}
+.logo{width:49px;height:49px;border-radius:14px}
+.top-tag{display:none}
+.panel{padding:15px}
+.toolbar{align-items:stretch;flex-direction:column}
+.toolbar input{max-width:none}
+.record-grid{grid-template-columns:repeat(2,1fr)}
+.record-head{gap:8px}
+.record .actions button{flex:1}
+.two{grid-template-columns:1fr 1fr}
 }
 @media(max-width:360px){
-  .two{grid-template-columns:1fr}
-  .stats{gap:9px}
-  .stat{padding:13px}
-  .stat strong{font-size:17px}
+.two{grid-template-columns:1fr}
+.stats{gap:9px}
+.stat{padding:13px}
+.stat strong{font-size:17px}
 }
 </style>
 </head>
@@ -344,122 +362,122 @@ button:focus-visible{outline:2px solid #70ceff;outline-offset:3px}
 <body>
 
 <div id="bm3Intro" aria-label="Abertura BM3 Contabilidade">
-  <div class="intro-inner">
-    <div class="intro-logo">BM3</div>
-    <div class="intro-title">CONTABILIDADE</div>
-    <div class="intro-sub">PAINEL FINANCEIRO</div>
-    <div class="intro-line"></div>
-  </div>
+<div class="intro-inner">
+<div class="intro-logo">BM3</div>
+<div class="intro-title">CONTABILIDADE</div>
+<div class="intro-sub">PAINEL FINANCEIRO</div>
+<div class="intro-line"></div>
+</div>
 </div>
 
 <div class="wrap">
 
 <header class="top">
-  <div class="brand">
-    <div class="logo">BM3</div>
-    <div>
-      <h1>CONTABILIDADE</h1>
-      <div class="sub">Controle financeiro • Grupos • Ligadores</div>
-    </div>
-  </div>
-  <div class="top-tag">PAINEL FINANCEIRO</div>
+<div class="brand">
+<div class="logo">BM3</div>
+<div>
+<h1>CONTABILIDADE</h1>
+<div class="sub">Controle financeiro • Grupos • Ligadores</div>
+</div>
+</div>
+<div class="top-tag">PAINEL FINANCEIRO</div>
 </header>
 
 <section class="stats">
-  <div class="stat"><small>Total recebido</small><strong id="sRecebido">R$ 0,00</strong></div>
-  <div class="stat"><small>Total sacado</small><strong id="sSacado">R$ 0,00</strong></div>
-  <div class="stat"><small>Lucro real BM3</small><strong class="blue" id="sLucro">R$ 0,00</strong></div>
-  <div class="stat"><small>Registros</small><strong id="sRegistros">0</strong></div>
+<div class="stat"><small>Total recebido</small><strong id="sRecebido">R$ 0,00</strong></div>
+<div class="stat"><small>Total sacado</small><strong id="sSacado">R$ 0,00</strong></div>
+<div class="stat"><small>Lucro real BM3</small><strong class="blue" id="sLucro">R$ 0,00</strong></div>
+<div class="stat"><small>Registros</small><strong id="sRegistros">0</strong></div>
 </section>
 
 <main class="layout">
 
 <section class="panel">
-  <h2 id="formTitle">＋ Novo lançamento</h2>
+<h2 id="formTitle">＋ Novo lançamento</h2>
 
-  <form id="entryForm">
+<form id="entryForm">
 
-    <div class="field">
-      <label for="grupo">SELECIONE O GRUPO</label>
-      <select id="grupo" required>
-        <option value="">Escolha um grupo...</option>
-        <option>𝐓𝐑𝐎𝐏𝐀 𝐃𝐀 𝐘𝐀𝐒 💸🤖💳</option>
-        <option>L❤️L laras links e boletos</option>
-        <option>REAL PROMAX</option>
-        <option>TROPA DO BORGES ORIGINAL🥷🥇</option>
-        <option>TROPA DA 013 🙉🙊💰</option>
-        <option>SUPER NINTENDO 🤖🎮💰</option>
-      </select>
-    </div>
+<div class="field">
+<label for="grupo">SELECIONE O GRUPO</label>
+<select id="grupo" required>
+<option value="">Escolha um grupo...</option>
+<option>𝐓𝐑𝐎𝐏𝐀 𝐃𝐀 𝐘𝐀𝐒 💸🤖💳</option>
+<option>L❤️L laras links e boletos</option>
+<option>REAL PROMAX</option>
+<option>TROPA DO BORGES ORIGINAL🥷🥇</option>
+<option>TROPA DA 013 🙉🙊💰</option>
+<option>SUPER NINTENDO 🤖🎮💰</option>
+</select>
+</div>
 
-    <div class="field">
-      <label for="ligador">LIGADOR</label>
-      <input id="ligador" list="ligadoresList" placeholder="Nome do ligador" required>
-      <datalist id="ligadoresList"></datalist>
-    </div>
+<div class="field">
+<label for="ligador">LIGADOR</label>
+<input id="ligador" list="ligadoresList" placeholder="Nome do ligador" required>
+<datalist id="ligadoresList"></datalist>
+</div>
 
-    <div class="two">
-      <div class="field">
-        <label for="data">DATA</label>
-        <input id="data" type="date" required>
-      </div>
-      <div class="field">
-        <label for="status">PAGAMENTO</label>
-        <select id="status">
-          <option value="PENDENTE">PENDENTE</option>
-          <option value="PAGO">PAGO</option>
-        </select>
-      </div>
-    </div>
+<div class="two">
+<div class="field">
+<label for="data">DATA</label>
+<input id="data" type="date" required>
+</div>
+<div class="field">
+<label for="status">PAGAMENTO</label>
+<select id="status">
+<option value="PENDENTE">PENDENTE</option>
+<option value="PAGO">PAGO</option>
+</select>
+</div>
+</div>
 
-    <div class="two">
-      <div class="field">
-        <label for="recebido">VALOR RECEBIDO (R$)</label>
-        <input id="recebido" type="number" min="0" step="0.01" placeholder="0,00" required>
-      </div>
-      <div class="field">
-        <label for="sacado">VALOR SACADO (R$)</label>
-        <input id="sacado" type="number" min="0" step="0.01" placeholder="0,00" required>
-      </div>
-    </div>
+<div class="two">
+<div class="field">
+<label for="recebido">VALOR RECEBIDO (R$)</label>
+<input id="recebido" type="number" min="0" step="0.01" placeholder="0,00" required>
+</div>
+<div class="field">
+<label for="sacado">VALOR SACADO (R$)</label>
+<input id="sacado" type="number" min="0" step="0.01" placeholder="0,00" required>
+</div>
+</div>
 
-    <div class="summary">
-      <div style="font-size:11px;color:#79c7ff;font-weight:850;letter-spacing:1px;margin-bottom:8px">✦ PRÉVIA DO FECHAMENTO</div>
-      <div class="sumrow"><span>👤 Parte do ligador (75%)</span><strong id="prevLigador">R$ 0,00</strong></div>
-      <div class="sumrow"><span>👥 Parte do grupo (5%)</span><strong id="prevGrupo">R$ 0,00</strong></div>
-      <div class="sumrow"><span>💎 BM3 (20% do recebido)</span><strong id="prevBm3">R$ 0,00</strong></div>
-      <div class="sumrow"><span>💰 Total recebido / sacado</span><strong id="prevTotais">R$ 0,00 / R$ 0,00</strong></div>
-      <div class="sumrow total"><span>📈 Lucro real BM3</span><strong class="blue" id="prevLucro">R$ 0,00</strong></div>
-    </div>
+<div class="summary">
+<div style="font-size:11px;color:#79c7ff;font-weight:850;letter-spacing:1px;margin-bottom:8px">✦ PRÉVIA DO FECHAMENTO</div>
+<div class="sumrow"><span>👤 Parte do ligador (75%)</span><strong id="prevLigador">R$ 0,00</strong></div>
+<div class="sumrow"><span>👥 Parte do grupo (5%)</span><strong id="prevGrupo">R$ 0,00</strong></div>
+<div class="sumrow"><span>💎 BM3 (20% do recebido)</span><strong id="prevBm3">R$ 0,00</strong></div>
+<div class="sumrow"><span>💰 Total recebido / sacado</span><strong id="prevTotais">R$ 0,00 / R$ 0,00</strong></div>
+<div class="sumrow total"><span>📈 Lucro real BM3</span><strong class="blue" id="prevLucro">R$ 0,00</strong></div>
+</div>
 
-    <button class="primary" type="submit" id="saveBtn">✦ SALVAR LANÇAMENTO</button>
+<button class="primary" type="submit" id="saveBtn">✦ SALVAR LANÇAMENTO</button>
 
-    <div class="hint">
-      O lucro real é calculado usando o valor sacado, descontando a parte do ligador (75%) e do grupo (5%). O BM3 nominal de 20% é exibido como referência.
-    </div>
+<div class="hint">
+O lucro real é calculado usando o valor sacado, descontando a parte do ligador (75%) e do grupo (5%). O BM3 nominal de 20% é exibido como referência.
+</div>
 
-    <div class="actions" style="margin-top:13px">
-      <button type="button" class="secondary" id="cancelEdit" style="display:none">Cancelar edição</button>
-      <button type="button" class="secondary" id="clearForm">Limpar campos</button>
-    </div>
+<div class="actions" style="margin-top:13px">
+<button type="button" class="secondary" id="cancelEdit" style="display:none">Cancelar edição</button>
+<button type="button" class="secondary" id="clearForm">Limpar campos</button>
+</div>
 
-  </form>
+</form>
 </section>
 
 <section class="panel">
-  <div class="toolbar">
-    <h2>Histórico financeiro</h2>
-    <input id="search" placeholder="Buscar grupo ou ligador...">
-  </div>
+<div class="toolbar">
+<h2>Histórico financeiro</h2>
+<input id="search" placeholder="Buscar grupo ou ligador...">
+</div>
 
-  <div class="actions" style="margin-bottom:13px">
-    <button class="secondary" id="copyAll">▣ Copiar relatório geral</button>
-    <button class="secondary" id="exportCsv">⇩ Exportar CSV</button>
-  </div>
+<div class="actions" style="margin-bottom:13px">
+<button class="secondary" id="copyAll">▣ Copiar relatório geral</button>
+<button class="secondary" id="exportCsv">⇩ Exportar CSV</button>
+</div>
 
-  <div id="records">
-    <div class="empty">Nenhum lançamento cadastrado ainda.</div>
-  </div>
+<div id="records">
+<div class="empty">Nenhum lançamento cadastrado ainda.</div>
+</div>
 </section>
 
 </main>
@@ -469,67 +487,63 @@ button:focus-visible{outline:2px solid #70ceff;outline-offset:3px}
 
 <script>
 window.addEventListener("load",()=>{
-  const intro=document.getElementById("bm3Intro");
-  if(intro){
-    setTimeout(()=>intro.classList.add("hide"),1450);
-    setTimeout(()=>intro.remove(),2200);
-  }
+const intro=document.getElementById("bm3Intro");
+if(intro){
+setTimeout(()=>intro.classList.add("leaving"),1550);
+setTimeout(()=>intro.remove(),2200);
+}
 });
 </script>
 
 <script>
 (()=>{
-  const KEY='bm3_contabilidade_v1';
-  let records=JSON.parse(localStorage.getItem(KEY)||'[]');
-  let editingId=null;
+const KEY='bm3_contabilidade_v1';
+let records=JSON.parse(localStorage.getItem(KEY)||'[]');
+let editingId=null;
 
-  const $=id=>document.getElementById(id);
-  const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-  const val=id=>Number($(id).value)||0;
+const $=id=>document.getElementById(id);
+const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const val=id=>Number($(id).value)||0;
 
-  const today=new Date();
-  $('data').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const today=new Date();
+$('data').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 
-  const calc=r=>({
-    ligador:r.recebido*.75,
-    grupo:r.recebido*.05,
-    bm3:r.recebido*.20,
-    lucro:r.sacado-r.recebido*.80
-  });
+const calc=r=>({
+ligador:r.recebido*.75,
+grupo:r.recebido*.05,
+bm3:r.recebido*.20,
+lucro:r.sacado-r.recebido*.80
+});
 
-  const safe=s=>String(s).replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 
-  function persist(){
-    localStorage.setItem(KEY,JSON.stringify(records));
-    render();
-  }
+function persist(){
+localStorage.setItem(KEY,JSON.stringify(records));
+render();
+}
 
-  function preview(){
-    const r=val('recebido'),s=val('sacado');
-    $('prevLigador').textContent=money(r*.75);
-    $('prevGrupo').textContent=money(r*.05);
-    $('prevBm3').textContent=money(r*.20);
-    $('prevTotais').textContent=money(r)+' / '+money(s);
-    $('prevLucro').textContent=money(s-r*.80);
-  }
+function preview(){
+const r=val('recebido'),s=val('sacado');
+$('prevLigador').textContent=money(r*.75);
+$('prevGrupo').textContent=money(r*.05);
+$('prevBm3').textContent=money(r*.20);
+$('prevTotais').textContent=money(r)+' / '+money(s);
+$('prevLucro').textContent=money(s-r*.80);
+}
 
-  ['recebido','sacado'].forEach(id=>$(id).addEventListener('input',preview));
+['recebido','sacado'].forEach(id=>$(id).addEventListener('input',preview));
 
-  function dateBR(d){
-    if(!d)return '';
-    const p=d.split('-');
-    return `${p[2]}/${p[1]}/${p[0]}`;
-  }
+function dateBR(d){
+if(!d)return '';
+const p=d.split('-');
+return `${p[2]}/${p[1]}/${p[0]}`;
+}
 
-  function report(r){
-    const c=calc(r);
-    return `📋 *CONTABILIDADE BM3*
+function report(r){
+const c=calc(r);
+return `📋 *CONTABILIDADE BM3*
 ━━━━━━━━━━━━━━━━━━
 🔰 *GRUPO:* ${r.grupo}
 📅 *DATA:* ${dateBR(r.data)}
@@ -548,252 +562,288 @@ ${r.status==='PAGO'?'🟢':'🔴'} *STATUS: ${r.status}*
 💵 *LUCRO REAL BM3:* ${money(c.lucro)}
 ━━━━━━━━━━━━━━━━━━
 💳 *PAGAMENTO: ${r.status}*`;
-  }
+}
 
-  function render(){
-    const totalReceived=records.reduce((a,r)=>a+Number(r.recebido||0),0);
-    const totalWithdrawn=records.reduce((a,r)=>a+Number(r.sacado||0),0);
-    const profit=records.reduce((a,r)=>a+calc(r).lucro,0);
+/* IDENTIFICA A COR PELO NOME DO GRUPO */
+function groupClass(group){
+const g=String(group||'').toLocaleLowerCase('pt-BR');
 
-    $('sRecebido').textContent=money(totalReceived);
-    $('sSacado').textContent=money(totalWithdrawn);
-    $('sLucro').textContent=money(profit);
-    $('sRegistros').textContent=records.length;
+if(g.includes('yas'))return 'group-yas';
+if(g.includes('borges'))return 'group-borges';
+if(g.includes('laras')||g.includes('l❤️l')||g.includes('l l'))return 'group-ll';
+if(g.includes('real promax'))return 'group-real';
+if(g.includes('013'))return 'group-013';
+if(g.includes('nintendo'))return 'group-nintendo';
 
-    const ligs=[...new Set(records.map(r=>r.ligador).filter(Boolean))];
-    $('ligadoresList').innerHTML=ligs.map(x=>`<option value="${safe(x)}">`).join('');
+return 'group-borges';
+}
 
-    const q=$('search').value.toLowerCase().trim();
+function render(){
 
-    const filtered=records.filter(r=>
-      (r.grupo+' '+r.ligador+' '+r.status+' '+dateBR(r.data))
-      .toLowerCase().includes(q)
-    );
+const totalReceived=records.reduce((a,r)=>a+Number(r.recebido||0),0);
+const totalWithdrawn=records.reduce((a,r)=>a+Number(r.sacado||0),0);
+const profit=records.reduce((a,r)=>a+calc(r).lucro,0);
 
-    if(!filtered.length){
-      $('records').innerHTML='<div class="empty">Nenhum lançamento encontrado.</div>';
-      return;
-    }
+$('sRecebido').textContent=money(totalReceived);
+$('sSacado').textContent=money(totalWithdrawn);
+$('sLucro').textContent=money(profit);
+$('sRegistros').textContent=records.length;
 
-    const groups=[...new Set(filtered.map(r=>r.grupo))]
-      .sort((a,b)=>a.localeCompare(b,'pt-BR'));
+const ligs=[...new Set(records.map(r=>r.ligador).filter(Boolean))];
+$('ligadoresList').innerHTML=ligs.map(x=>`<option value="${safe(x)}">`).join('');
 
-    $('records').innerHTML=groups.map(group=>{
-      const groupRecords=filtered.filter(r=>r.grupo===group);
+const q=$('search').value.toLowerCase().trim();
 
-      const groupReceived=groupRecords.reduce((a,r)=>a+Number(r.recebido||0),0);
-      const groupWithdrawn=groupRecords.reduce((a,r)=>a+Number(r.sacado||0),0);
-      const groupProfit=groupRecords.reduce((a,r)=>a+calc(r).lucro,0);
+const filtered=records.filter(r=>
+(r.grupo+' '+r.ligador+' '+r.status+' '+dateBR(r.data))
+.toLowerCase().includes(q)
+);
 
-      const days=[...new Set(groupRecords.map(r=>r.data||''))]
-        .sort((a,b)=>b.localeCompare(a));
+if(!filtered.length){
+$('records').innerHTML='<div class="empty">Nenhum lançamento encontrado.</div>';
+return;
+}
 
-      const dayHtml=days.map(day=>{
-        const dayRecords=groupRecords
-          .filter(r=>(r.data||'')===day)
-          .sort((a,b)=>String(a.ligador).localeCompare(String(b.ligador),'pt-BR'));
+/* ORGANIZA POR GRUPO E DEPOIS POR DATA */
+const groups=[...new Set(filtered.map(r=>r.grupo))]
+.sort((a,b)=>a.localeCompare(b,'pt-BR'));
 
-        const dayReceived=dayRecords.reduce((a,r)=>a+Number(r.recebido||0),0);
-        const dayWithdrawn=dayRecords.reduce((a,r)=>a+Number(r.sacado||0),0);
-        const dayProfit=dayRecords.reduce((a,r)=>a+calc(r).lucro,0);
+$('records').innerHTML=groups.map(group=>{
 
-        const cards=dayRecords.map(r=>{
-          const c=calc(r);
+const groupRecords=filtered.filter(r=>r.grupo===group);
 
-          return `
-          <article class="record">
-            <div class="record-head">
-              <div>
-                <div class="record-title">👤 ${safe(r.ligador)}</div>
-                <div class="meta">Recebido ${money(r.recebido)} • Sacado ${money(r.sacado)}</div>
-              </div>
-              <span class="pill ${r.status==='PAGO'?'paid':'pending'}">${r.status}</span>
-            </div>
+const groupReceived=groupRecords.reduce((a,r)=>a+Number(r.recebido||0),0);
+const groupWithdrawn=groupRecords.reduce((a,r)=>a+Number(r.sacado||0),0);
+const groupProfit=groupRecords.reduce((a,r)=>a+calc(r).lucro,0);
 
-            <div class="record-grid">
-              <div class="metric"><small>LIGADOR 75%</small><b>${money(c.ligador)}</b></div>
-              <div class="metric"><small>GRUPO 5%</small><b>${money(c.grupo)}</b></div>
-              <div class="metric"><small>BM3 20% REF.</small><b>${money(c.bm3)}</b></div>
-              <div class="metric"><small>LUCRO REAL BM3</small><b class="blue">${money(c.lucro)}</b></div>
-            </div>
+const days=[...new Set(groupRecords.map(r=>r.data||''))]
+.sort((a,b)=>b.localeCompare(a));
 
-            <div class="actions">
-              <button class="secondary" data-copy="${r.id}">▣ Copiar WhatsApp</button>
-              <button class="secondary" data-edit="${r.id}">✎ Editar</button>
-              <button class="secondary" data-toggle="${r.id}">↻ Marcar ${r.status==='PAGO'?'pendente':'pago'}</button>
-              <button class="danger" data-delete="${r.id}">Excluir</button>
-            </div>
-          </article>`;
-        }).join('');
+const dayHtml=days.map(day=>{
 
-        return `
-        <details class="day-section">
-          <summary class="day-heading">
-            <span class="day-label">📅 ${day?dateBR(day):'SEM DATA'}</span>
-            <span class="day-info">
-              ${dayRecords.length} lançamento(s) •
-              Recebido ${money(dayReceived)} •
-              Sacado ${money(dayWithdrawn)} •
-              Lucro ${money(dayProfit)}
-            </span>
-            <span class="day-open">＋</span>
-          </summary>
-          <div class="day-content">${cards}</div>
-        </details>`;
-      }).join('');
+const dayRecords=groupRecords
+.filter(r=>(r.data||'')===day)
+.sort((a,b)=>String(a.ligador).localeCompare(String(b.ligador),'pt-BR'));
 
-      return `
-      <section class="group-section group-color-${groups.indexOf(group)%6}">
-        <div class="group-heading">
-          <div class="group-name">🔷 ${safe(group)}</div>
-          <span class="group-count">${groupRecords.length} lançamento(s)</span>
-        </div>
+const dayReceived=dayRecords.reduce((a,r)=>a+Number(r.recebido||0),0);
+const dayWithdrawn=dayRecords.reduce((a,r)=>a+Number(r.sacado||0),0);
+const dayProfit=dayRecords.reduce((a,r)=>a+calc(r).lucro,0);
 
-        <div class="group-totals">
-          <div class="group-total">
-            <small>TOTAL RECEBIDO</small>
-            <b>${money(groupReceived)}</b>
-          </div>
-          <div class="group-total">
-            <small>TOTAL SACADO</small>
-            <b>${money(groupWithdrawn)}</b>
-          </div>
-          <div class="group-total">
-            <small>LUCRO BM3</small>
-            <b class="blue">${money(groupProfit)}</b>
-          </div>
-        </div>
+const cards=dayRecords.map(r=>{
+const c=calc(r);
 
-        ${dayHtml}
-      </section>`;
-    }).join('');
-  }
+return `
+<article class="record">
 
-  function reset(){
-    editingId=null;
-    $('entryForm').reset();
-    $('data').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-    $('formTitle').textContent='＋ Novo lançamento';
-    $('saveBtn').textContent='✦ SALVAR LANÇAMENTO';
-    $('cancelEdit').style.display='none';
-    preview();
-  }
+<div class="record-head">
+<div>
+<div class="record-title">👤 ${safe(r.ligador)}</div>
+<div class="meta">Recebido ${money(r.recebido)} • Sacado ${money(r.sacado)}</div>
+</div>
+<span class="pill ${r.status==='PAGO'?'paid':'pending'}">${r.status}</span>
+</div>
 
-  $('entryForm').addEventListener('submit',e=>{
-    e.preventDefault();
+<div class="record-grid">
+<div class="metric"><small>LIGADOR 75%</small><b>${money(c.ligador)}</b></div>
+<div class="metric"><small>GRUPO 5%</small><b>${money(c.grupo)}</b></div>
+<div class="metric"><small>BM3 20% REF.</small><b>${money(c.bm3)}</b></div>
+<div class="metric"><small>LUCRO REAL BM3</small><b class="blue">${money(c.lucro)}</b></div>
+</div>
 
-    const r={
-      id:editingId||String(Date.now()),
-      grupo:$('grupo').value.trim(),
-      ligador:$('ligador').value.trim(),
-      data:$('data').value,
-      status:$('status').value,
-      recebido:val('recebido'),
-      sacado:val('sacado')
-    };
+<div class="actions">
+<button class="secondary" data-copy="${r.id}">▣ Copiar WhatsApp</button>
+<button class="secondary" data-edit="${r.id}">✎ Editar</button>
+<button class="secondary" data-toggle="${r.id}">↻ Marcar ${r.status==='PAGO'?'pendente':'pago'}</button>
+<button class="danger" data-delete="${r.id}">Excluir</button>
+</div>
 
-    if(!r.grupo||!r.ligador||!r.data||r.recebido<0||r.sacado<0)return;
+</article>`;
+}).join('');
 
-    if(editingId){
-      records=records.map(x=>x.id===editingId?r:x);
-    }else{
-      records.push(r);
-    }
+return `
+<details class="day-section">
 
-    persist();
-    reset();
-  });
+<summary class="day-heading">
+<span class="day-label">📅 ${day?dateBR(day):'SEM DATA'}</span>
+<span class="day-info">
+${dayRecords.length} lançamento(s) •
+Recebido ${money(dayReceived)} •
+Sacado ${money(dayWithdrawn)} •
+Lucro ${money(dayProfit)}
+</span>
+<span class="day-open" aria-hidden="true"></span>
+</summary>
 
-  $('records').addEventListener('click',async e=>{
-    const b=e.target.closest('button');
-    if(!b)return;
+<div class="day-content">${cards}</div>
 
-    const id=b.dataset.copy||b.dataset.edit||b.dataset.toggle||b.dataset.delete;
-    const r=records.find(x=>x.id===id);
-    if(!r)return;
+</details>`;
+}).join('');
 
-    if(b.dataset.copy){
-      try{
-        await navigator.clipboard.writeText(report(r));
-        b.textContent='✓ Copiado!';
-        setTimeout(()=>b.textContent='▣ Copiar WhatsApp',1200);
-      }catch{
-        prompt('Copie o relatório:',report(r));
-      }
-    }
+return `
+<section class="group-section ${groupClass(group)}">
 
-    if(b.dataset.edit){
-      editingId=id;
-      $('grupo').value=r.grupo;
-      $('ligador').value=r.ligador;
-      $('data').value=r.data;
-      $('status').value=r.status;
-      $('recebido').value=r.recebido;
-      $('sacado').value=r.sacado;
-      $('formTitle').textContent='✎ Editar lançamento';
-      $('saveBtn').textContent='✦ SALVAR ALTERAÇÕES';
-      $('cancelEdit').style.display='inline-block';
-      preview();
-      window.scrollTo({top:0,behavior:'smooth'});
-    }
+<div class="group-heading">
+<div class="group-name">🔷 ${safe(group)}</div>
+<span class="group-count">${groupRecords.length} lançamento(s)</span>
+</div>
 
-    if(b.dataset.toggle){
-      r.status=r.status==='PAGO'?'PENDENTE':'PAGO';
-      persist();
-    }
+<div class="group-totals">
 
-    if(b.dataset.delete&&confirm('Deseja excluir este lançamento?')){
-      records=records.filter(x=>x.id!==id);
-      persist();
-      if(editingId===id)reset();
-    }
-  });
+<div class="group-total">
+<small>TOTAL RECEBIDO</small>
+<b>${money(groupReceived)}</b>
+</div>
 
-  $('cancelEdit').onclick=reset;
-  $('clearForm').onclick=reset;
-  $('search').addEventListener('input',render);
+<div class="group-total">
+<small>TOTAL SACADO</small>
+<b>${money(groupWithdrawn)}</b>
+</div>
 
-  $('copyAll').onclick=async()=>{
-    const txt=[...records]
-      .sort((a,b)=>b.data.localeCompare(a.data))
-      .map(report)
-      .join('\n\n━━━━━━━━━━━━━━\n\n')||'Nenhum lançamento cadastrado.';
+<div class="group-total">
+<small>LUCRO BM3</small>
+<b class="blue">${money(groupProfit)}</b>
+</div>
 
-    try{
-      await navigator.clipboard.writeText(txt);
-      $('copyAll').textContent='✓ Relatório copiado!';
-      setTimeout(()=>$('copyAll').textContent='▣ Copiar relatório geral',1400);
-    }catch{
-      prompt('Copie o relatório:',txt);
-    }
-  };
+</div>
 
-  $('exportCsv').onclick=()=>{
-    const rows=[
-      ['Data','Grupo','Ligador','Status','Recebido','Sacado','Ligador 75%','Grupo 5%','BM3 20%','Lucro real BM3'],
-      ...records.map(r=>{
-        const c=calc(r);
-        return [
-          r.data,r.grupo,r.ligador,r.status,
-          r.recebido,r.sacado,c.ligador,c.grupo,c.bm3,c.lucro
-        ];
-      })
-    ];
+${dayHtml}
 
-    const csv=rows.map(row=>
-      row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')
-    ).join('\n');
+</section>`;
+}).join('');
+}
 
-    const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='bm3-contabilidade.csv';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
+function reset(){
+editingId=null;
+$('entryForm').reset();
+$('data').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+$('formTitle').textContent='＋ Novo lançamento';
+$('saveBtn').textContent='✦ SALVAR LANÇAMENTO';
+$('cancelEdit').style.display='none';
+preview();
+}
 
-  preview();
-  render();
+$('entryForm').addEventListener('submit',e=>{
+e.preventDefault();
+
+const r={
+id:editingId||String(Date.now()),
+grupo:$('grupo').value.trim(),
+ligador:$('ligador').value.trim(),
+data:$('data').value,
+status:$('status').value,
+recebido:val('recebido'),
+sacado:val('sacado')
+};
+
+if(!r.grupo||!r.ligador||!r.data||r.recebido<0||r.sacado<0)return;
+
+if(editingId){
+records=records.map(x=>x.id===editingId?r:x);
+}else{
+records.push(r);
+}
+
+persist();
+reset();
+});
+
+$('records').addEventListener('click',async e=>{
+
+const b=e.target.closest('button');
+if(!b)return;
+
+const id=b.dataset.copy||b.dataset.edit||b.dataset.toggle||b.dataset.delete;
+const r=records.find(x=>x.id===id);
+if(!r)return;
+
+if(b.dataset.copy){
+try{
+await navigator.clipboard.writeText(report(r));
+b.textContent='✓ Copiado!';
+setTimeout(()=>b.textContent='▣ Copiar WhatsApp',1200);
+}catch{
+prompt('Copie o relatório:',report(r));
+}
+}
+
+if(b.dataset.edit){
+editingId=id;
+$('grupo').value=r.grupo;
+$('ligador').value=r.ligador;
+$('data').value=r.data;
+$('status').value=r.status;
+$('recebido').value=r.recebido;
+$('sacado').value=r.sacado;
+$('formTitle').textContent='✎ Editar lançamento';
+$('saveBtn').textContent='✦ SALVAR ALTERAÇÕES';
+$('cancelEdit').style.display='inline-block';
+preview();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+if(b.dataset.toggle){
+r.status=r.status==='PAGO'?'PENDENTE':'PAGO';
+persist();
+}
+
+if(b.dataset.delete&&confirm('Deseja excluir este lançamento?')){
+records=records.filter(x=>x.id!==id);
+persist();
+if(editingId===id)reset();
+}
+
+});
+
+$('cancelEdit').onclick=reset;
+$('clearForm').onclick=reset;
+$('search').addEventListener('input',render);
+
+$('copyAll').onclick=async()=>{
+
+const txt=[...records]
+.sort((a,b)=>b.data.localeCompare(a.data))
+.map(report)
+.join('\n\n━━━━━━━━━━━━━━\n\n')||'Nenhum lançamento cadastrado.';
+
+try{
+await navigator.clipboard.writeText(txt);
+$('copyAll').textContent='✓ Relatório copiado!';
+setTimeout(()=>$('copyAll').textContent='▣ Copiar relatório geral',1400);
+}catch{
+prompt('Copie o relatório:',txt);
+}
+
+};
+
+$('exportCsv').onclick=()=>{
+
+const rows=[
+['Data','Grupo','Ligador','Status','Recebido','Sacado','Ligador 75%','Grupo 5%','BM3 20%','Lucro real BM3'],
+...records.map(r=>{
+const c=calc(r);
+return[
+r.data,r.grupo,r.ligador,r.status,
+r.recebido,r.sacado,c.ligador,c.grupo,c.bm3,c.lucro
+];
+})
+];
+
+const csv=rows.map(row=>
+row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')
+).join('\n');
+
+const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='bm3-contabilidade.csv';
+a.click();
+URL.revokeObjectURL(a.href);
+
+};
+
+preview();
+render();
+
 })();
 </script>
 
